@@ -1,0 +1,19 @@
+{
+    "preset": "laravel",
+    "exclude": [
+        "config",
+        "build"
+    ],
+    "notPath": [
+        "ray.php",
+        "composer-setup.php"
+    ],
+    "cache-file": "build/pint",
+    "rules": {
+        "declare_strict_types": true,
+        "single_trait_insert_per_statement": true,
+        "strict_comparison":  true,
+        "strict_param":  true,
+        "yoda_style": true
+    }
+}
