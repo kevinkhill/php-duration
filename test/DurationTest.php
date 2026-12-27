@@ -293,6 +293,27 @@ class DurationTest extends PHPUnit_Framework_TestCase
         $this->assertEquals(69.15, $this->d->toMinutes('1:09:09', 2));
     }
 
+    public function testConversionsPreserveParsedDuration()
+    {
+        $duration = new Duration('7:31');
+
+        $this->assertSame('7m 31s', $duration->humanize());
+        $this->assertSame('7:31', $duration->formatted());
+        $this->assertEquals(451, $duration->toSeconds());
+        $this->assertEquals(7.52, $duration->toMinutes(null, 2));
+        $this->assertEquals(451, $duration->toSeconds());
+    }
+
+    public function testSecondsDoNotLeakIntoFormattedOutput()
+    {
+        $duration = new Duration('7:31');
+
+        $this->assertEquals(451, $duration->toSeconds());
+        $this->assertSame('7m 31s', $duration->humanize());
+        $this->assertSame('1:02', $duration->formatted(62));
+        $this->assertEquals(62, $duration->toSeconds());
+    }
+
     public function testConvertSecondsToHumanizedString()
     {
         $this->assertEquals('0s', $this->d->humanize(0));
