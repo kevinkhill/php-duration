@@ -30,7 +30,7 @@ class Duration
     public $hoursPerDay;
 
     /**
-     * @var string|int
+     * @var string
      */
     private $output;
 
@@ -179,9 +179,9 @@ class Duration
         if (null !== $duration) {
             $this->parse($duration);
         }
-        $this->output = ($this->days * $this->hoursPerDay * 60 * 60) + ($this->hours * 60 * 60) + ($this->minutes * 60) + $this->seconds;
+        $seconds = ($this->days * $this->hoursPerDay * 60 * 60) + ($this->hours * 60 * 60) + ($this->minutes * 60) + $this->seconds;
 
-        return $precision !== false ? round($this->output, $precision) : $this->output;
+        return $precision !== false ? round($seconds, $precision) : $seconds;
     }
 
     /**
@@ -195,17 +195,12 @@ class Duration
      */
     public function toMinutes($duration = null, $precision = false)
     {
-        if (null !== $duration) {
-            $this->parse($duration);
-        }
-
         // backward compatibility, true = round to integer
         if ($precision === true) {
             $precision = 0;
         }
 
-        $this->output = ($this->days * $this->hoursPerDay * 60 * 60) + ($this->hours * 60 * 60) + ($this->minutes * 60) + $this->seconds;
-        $result = intval($this->output()) / 60;
+        $result = intval($this->toSeconds($duration)) / 60;
 
         return $precision !== false ? round($result, $precision) : $result;
     }
@@ -337,7 +332,7 @@ class Duration
     }
 
     /**
-     * Returns the output of the Duration object and resets.
+     * Returns the formatted output and clears the output buffer.
      *
      * @access private
      * @return string
@@ -345,8 +340,7 @@ class Duration
     private function output()
     {
         $out = $this->output;
-
-        $this->reset();
+        $this->output = '';
 
         return $out;
     }
